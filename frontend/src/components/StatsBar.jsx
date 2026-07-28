@@ -1,3 +1,5 @@
+import AnimatedCounter from "./AnimatedCounter";
+
 export default function StatsBar({ postCount, authorCount, topicCount }) {
   const stats = [
     { label: "Stories Published", value: postCount },
@@ -11,7 +13,7 @@ export default function StatsBar({ postCount, authorCount, topicCount }) {
         {stats.map((stat) => (
           <div key={stat.label}>
             <p className="font-display text-3xl md:text-4xl font-semibold text-mustard">
-              {stat.value}
+              <AnimatedCounter value={stat.value} />
             </p>
             <p className="font-mono text-xs uppercase tracking-wide text-paper/60 mt-1">
               {stat.label}
