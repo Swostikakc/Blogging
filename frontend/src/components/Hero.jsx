@@ -22,13 +22,14 @@ export default function Hero() {
       <div className="flex justify-center gap-4 mt-8 animate-fade-up delay-3">
         <Link
           to="/register"
-          className="bg-mustard text-paper px-6 py-3 rounded-sm font-mono text-sm hover:bg-paper hover:text-ink transition-colors"
+          className=" bg-mustard text-paper px-6 py-3 rounded-sm font-mono text-sm hover:bg-paper hover:text-ink transition-colors"
         >
           Start Writing
         </Link>
+
         <Link
           to="/blog"
-          className="border border-paper/40 text-paper px-6 py-3 rounded-sm font-mono text-sm hover:bg-paper hover:text-ink transition-colors"
+          className=" border border-paper/40 text-paper px-6 py-3 rounded-sm font-mono text-sm hover:bg-paper hover:text-ink transition-colors"
         >
           Browse Stories
         </Link>

@@ -6,6 +6,7 @@
   --color-mustard: #c98a2c;
   --color-rust: #b4482f;
   --color-hairline: #e4dfd3;
+  --color-plum: #4a2e4f;
 
   --font-display: "Fraunces", serif;
   --font-body: "Inter", sans-serif;
@@ -72,6 +73,18 @@ body {
   padding-top: 0.25rem;
   color: var(--color-ink);
 }
+
+/* Image zoom on hover */
+.img-zoom {
+  overflow: hidden;
+}
+.img-zoom img {
+  transition: transform 0.5s ease;
+}
+.img-zoom:hover img {
+  transform: scale(1.08);
+}
+
 /* Animations */
 @keyframes fadeInUp {
   from {
@@ -101,7 +114,6 @@ body {
   transform: translateY(0);
 }
 
-/* Stagger helper delays */
 .delay-1 {
   animation-delay: 0.1s;
 }
@@ -110,38 +122,6 @@ body {
 }
 .delay-3 {
   animation-delay: 0.4s;
-}
-/* Image zoom on hover */
-.img-zoom {
-  overflow: hidden;
-}
-.img-zoom img {
-  transition: transform 0.5s ease;
-}
-.img-zoom:hover img {
-  transform: scale(1.08);
-}
-/* Floating background blobs */
-@keyframes float {
-  0%,
-  100% {
-    transform: translate(0, 0) scale(1);
-  }
-  33% {
-    transform: translate(30px, -40px) scale(1.1);
-  }
-  66% {
-    transform: translate(-20px, 20px) scale(0.95);
-  }
-}
-
-.blob {
-  position: absolute;
-  border-radius: 50%;
-  filter: blur(60px);
-  opacity: 0.35;
-  animation: float 12s ease-in-out infinite;
-  pointer-events: none;
 }
 
 /* Card tilt on hover */
@@ -182,7 +162,7 @@ body {
 }
 @media (max-width: 768px) {
   .parallax-bg {
-    background-attachment: scroll; /* fixed can be janky on mobile */
+    background-attachment: scroll;
   }
 }
 
@@ -197,4 +177,224 @@ body {
 }
 .hero-zoom {
   animation: slowZoom 8s ease-out forwards;
+}
+
+/* Floating background blobs */
+@keyframes float {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -40px) scale(1.1);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
+.blob {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: 0.35;
+  animation: float 12s ease-in-out infinite;
+  pointer-events: none;
+}
+
+/* Premium gradient backgrounds */
+.gradient-plum {
+  background: linear-gradient(
+    135deg,
+    var(--color-plum) 0%,
+    var(--color-ink) 100%
+  );
+}
+
+.gradient-mustard-glow {
+  background:
+    radial-gradient(
+      circle at 30% 20%,
+      rgba(201, 138, 44, 0.25),
+      transparent 60%
+    ),
+    var(--color-ink);
+}
+
+/* Button glow pulse on hover */
+.glow-btn {
+  position: relative;
+  transition:
+    transform 0.25s ease,
+    box-shadow 0.25s ease;
+}
+.glow-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px -4px rgba(201, 138, 44, 0.5);
+}
+
+/* Decorative ring around avatars */
+.avatar-ring {
+  position: relative;
+}
+.avatar-ring::before {
+  content: "";
+  position: absolute;
+  inset: -6px;
+  border: 1.5px solid rgba(201, 138, 44, 0.4);
+  border-radius: 50%;
+  animation: pulse-ring 2.5s ease-in-out infinite;
+}
+@keyframes pulse-ring {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.08);
+    opacity: 0.2;
+  }
+}
+
+/* Subtle divider glow between stacked dark sections */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(201, 138, 44, 0.4),
+    transparent
+  );
+}
+
+/* Slide-in from left/right for variety */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+.animate-slide-left {
+  animation: slideInLeft 0.7s ease forwards;
+}
+.animate-slide-right {
+  animation: slideInRight 0.7s ease forwards;
+}
+/* Unified button system */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  border-radius: 9999px;
+  transition: all 0.25s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn-sm {
+  padding: 0.5rem 1rem;
+  font-size: 0.75rem;
+}
+.btn-md {
+  padding: 0.7rem 1.5rem;
+  font-size: 0.85rem;
+}
+.btn-lg {
+  padding: 0.9rem 2rem;
+  font-size: 0.9rem;
+}
+
+/* Solid primary — ink fill */
+.btn-primary {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border: 1px solid var(--color-ink);
+}
+.btn-primary:hover:not(:disabled) {
+  background: var(--color-mustard);
+  border-color: var(--color-mustard);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(201, 138, 44, 0.5);
+}
+
+/* Solid accent — mustard fill */
+.btn-accent {
+  background: var(--color-mustard);
+  color: var(--color-paper);
+  border: 1px solid var(--color-mustard);
+}
+.btn-accent:hover:not(:disabled) {
+  background: var(--color-ink);
+  border-color: var(--color-ink);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px rgba(27, 31, 59, 0.4);
+}
+
+/* Soft tinted — for secondary actions */
+.btn-soft-ink {
+  background: rgba(27, 31, 59, 0.05);
+  color: var(--color-ink);
+  border: 1px solid rgba(27, 31, 59, 0.2);
+}
+.btn-soft-ink:hover:not(:disabled) {
+  background: var(--color-ink);
+  color: var(--color-paper);
+  border-color: var(--color-ink);
+}
+
+.btn-soft-mustard {
+  background: rgba(201, 138, 44, 0.1);
+  color: var(--color-mustard);
+  border: 1px solid rgba(201, 138, 44, 0.3);
+}
+.btn-soft-mustard:hover:not(:disabled) {
+  background: var(--color-mustard);
+  color: var(--color-paper);
+  border-color: var(--color-mustard);
+}
+
+.btn-soft-rust {
+  background: rgba(180, 72, 47, 0.1);
+  color: var(--color-rust);
+  border: 1px solid rgba(180, 72, 47, 0.3);
+}
+.btn-soft-rust:hover:not(:disabled) {
+  background: var(--color-rust);
+  color: var(--color-paper);
+  border-color: var(--color-rust);
+}
+
+/* Outline — for use on dark/photo backgrounds */
+.btn-outline-light {
+  background: transparent;
+  color: var(--color-paper);
+  border: 1px solid rgba(250, 248, 242, 0.4);
+}
+.btn-outline-light:hover:not(:disabled) {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  border-color: var(--color-paper);
+  transform: translateY(-2px);
 }

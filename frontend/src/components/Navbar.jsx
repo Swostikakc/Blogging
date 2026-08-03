@@ -68,10 +68,7 @@ export default function Navbar() {
               <Link to="/dashboard" className="nav-link text-ink">
                 Dashboard
               </Link>
-              <Link
-                to="/create"
-                className="bg-ink text-paper px-4 py-2 rounded-sm hover:bg-mustard transition-colors"
-              >
+              <Link to="/create" className="btn btn-primary btn-sm">
                 Write
               </Link>
               <span className="text-ink/50">{user.name}</span>
@@ -84,10 +81,7 @@ export default function Navbar() {
               <Link to="/login" className="nav-link text-ink">
                 Login
               </Link>
-              <Link
-                to="/register"
-                className="bg-ink text-paper px-4 py-2 rounded-sm hover:bg-mustard transition-colors"
-              >
+              <Link to="/register" className="btn btn-primary btn-sm">
                 Register
               </Link>
             </>

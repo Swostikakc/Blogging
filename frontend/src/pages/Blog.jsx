@@ -3,6 +3,7 @@ import api from "../services/api";
 import SearchBar from "../components/SearchBar";
 import CategoriesSection from "../components/CategoriesSection";
 import PostCard from "../components/PostCard";
+import PostCardSkeleton from "../components/PostCardSkeleton";
 import FadeIn from "../components/FadeIn";
 
 function stripHtml(html) {
@@ -63,7 +64,7 @@ export default function Blog() {
             "linear-gradient(rgba(27,31,59,0.3), rgba(27,31,59,0.8)), url('https://images.unsplash.com/photo-1519682337058-a94d519337bc?q=80&w=1600&auto=format&fit=crop')",
         }}
       >
-        <div className="px-6 pb-8 max-w-2xl mx-auto w-full">
+        <div className="px-6 pb-8 max-w-4xl mx-auto w-full">
           <h1 className="font-display text-4xl font-semibold text-paper">
             The Archive
           </h1>
@@ -81,8 +82,14 @@ export default function Blog() {
         onSelect={setActiveCategory}
       />
 
-      <section className="px-6 py-16 max-w-2xl mx-auto">
-        {loading && <p className="text-ink/50">Loading posts...</p>}
+      <section className="px-6 py-16 max-w-4xl mx-auto">
+        {loading && (
+          <>
+            <PostCardSkeleton />
+            <PostCardSkeleton />
+            <PostCardSkeleton />
+          </>
+        )}
         {error && <p className="text-rust">{error}</p>}
 
         {!loading && !error && (
@@ -94,9 +101,9 @@ export default function Blog() {
             {filteredPosts.length === 0 ? (
               <p className="text-ink/50">No posts match your search.</p>
             ) : (
-              filteredPosts.map((post) => (
-                <FadeIn key={post._id}>
-                  <PostCard post={post} />
+              filteredPosts.map((post, i) => (
+                <FadeIn key={post._id} className={`delay-${(i % 3) + 1}`}>
+                  <PostCard post={post} horizontal />
                 </FadeIn>
               ))
             )}

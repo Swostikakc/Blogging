@@ -68,7 +68,7 @@ export default function Dashboard() {
         </div>
         <Link
           to="/create"
-          className="bg-ink text-paper px-5 py-3 rounded-sm font-mono text-sm hover:bg-mustard transition-colors"
+          className="px-4 py-2 bg-ink/5 text-ink border border-ink/20 rounded-full hover:bg-ink hover:text-paper hover:border-ink transition-all font-semibold"
         >
           Write New Post
         </Link>
@@ -121,11 +121,11 @@ export default function Dashboard() {
               </p>
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 font-mono text-sm">
+            <div className="flex items-center gap-2 shrink-0 font-mono text-xs">
               <button
                 onClick={() => togglePublish(post)}
                 disabled={publishingId === post._id}
-                className="px-4 py-2 border border-mustard text-mustard rounded-sm hover:bg-mustard hover:text-paper transition-colors disabled:opacity-50"
+                className="glow-btn px-4 py-2 bg-mustard/10 text-mustard border border-mustard/30 rounded-full hover:bg-mustard hover:text-paper hover:border-mustard transition-all disabled:opacity-50 font-semibold"
               >
                 {publishingId === post._id
                   ? "Updating..."
@@ -135,14 +135,14 @@ export default function Dashboard() {
               </button>
               <Link
                 to={`/edit/${post._id}`}
-                className="px-4 py-2 border border-ink text-ink rounded-sm hover:bg-ink hover:text-paper transition-colors"
+                className="px-4 py-2 bg-ink/5 text-ink border border-ink/20 rounded-full hover:bg-ink hover:text-paper hover:border-ink transition-all font-semibold"
               >
                 Edit
               </Link>
               <button
                 onClick={() => handleDelete(post._id)}
                 disabled={deletingId === post._id}
-                className="px-4 py-2 border border-rust text-rust rounded-sm hover:bg-rust hover:text-paper transition-colors disabled:opacity-50"
+                className="px-4 py-2 bg-rust/10 text-rust border border-rust/30 rounded-full hover:bg-rust hover:text-paper hover:border-rust transition-all disabled:opacity-50 font-semibold"
               >
                 {deletingId === post._id ? "Deleting..." : "Delete"}
               </button>

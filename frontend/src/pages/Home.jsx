@@ -7,11 +7,9 @@ import FeaturedPosts from "../components/FeaturedPosts";
 import PopularTopics from "../components/PopularTopics";
 import RecentActivity from "../components/RecentActivity";
 import Testimonial from "../components/Testimonial";
-import AuthorSpotlight from "../components/AuthorSpotlight";
 import FAQSection from "../components/FAQSection";
 import CallToAction from "../components/CallToAction";
 import PostCardSkeleton from "../components/PostCardSkeleton";
-import FadeIn from "../components/FadeIn";
 
 export default function Home() {
   const [posts, setPosts] = useState([]);
@@ -48,21 +46,6 @@ export default function Home() {
     return tagSet.size;
   }, [posts]);
 
-  const authorSpotlight = useMemo(() => {
-    if (posts.length === 0) return null;
-    const counts = {};
-    posts.forEach((p) => {
-      const id = p.author?._id;
-      if (!id) return;
-      counts[id] = counts[id] || { author: p.author, count: 0, latest: p };
-      counts[id].count += 1;
-      if (new Date(p.createdAt) > new Date(counts[id].latest.createdAt)) {
-        counts[id].latest = p;
-      }
-    });
-    return Object.values(counts).sort((a, b) => b.count - a.count)[0] || null;
-  }, [posts]);
-
   if (error) {
     return <p className="text-center py-20 text-rust">{error}</p>;
   }
@@ -88,15 +71,6 @@ export default function Home() {
           <PopularTopics posts={posts} />
           <RecentActivity posts={featured} />
           <Testimonial />
-          {authorSpotlight && (
-            <FadeIn>
-              <AuthorSpotlight
-                author={authorSpotlight.author}
-                postCount={authorSpotlight.count}
-                latestPost={authorSpotlight.latest}
-              />
-            </FadeIn>
-          )}
           <FAQSection />
           <CallToAction />
         </>
